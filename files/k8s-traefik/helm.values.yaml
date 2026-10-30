@@ -22,10 +22,12 @@ ports:
 
 deployment:
   kind: {{ traefik_deployment_kind | default('DaemonSet') }}
-  updateStrategy:
-    type: {{ traefik_deployment_updatestrategy_type | default('RollingUpdate') }}
-    rollingUpdate:
-      maxUnavailable: {{ traefik_deployment_rollingupdate_maxunavailable | default('1') }}
+updateStrategy:
+  type: {{ traefik_deployment_updatestrategy_type | default('RollingUpdate') }}
+{% if (traefik_deployment_updatestrategy_type | default('RollingUpdate')) != 'Recreate' %}
+  rollingUpdate:
+    maxUnavailable: {{ traefik_deployment_rollingupdate_maxunavailable | default('1') }}
+{% endif %}
 
 resources:
   requests:
