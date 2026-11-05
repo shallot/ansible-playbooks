@@ -32,4 +32,5 @@
   loop:
     "{{ icinga_ssh_agent_server_associations }}"
   loop_control:
-    label: "{{ item.name }}"
+    loop_var: "icinga_ssh_agent_server_association"
+    label: "{{ icinga_ssh_agent_server_association.name }}"
