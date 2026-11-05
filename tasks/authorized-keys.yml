@@ -54,13 +54,14 @@
     "authorized_keys"
 
 - name:
-    "authorized_keys: validate"
+    "authorized_keys : validate"
   command:
     cmd: "ssh-keygen -l -f {{ authorized_key.keyfile }}"
   loop:
     "{{ authorized_keys.results }}"
   loop_control:
     loop_var: "authorized_key"
+    label: "{{ [authorized_key.keyfile] | to_json }}"
   when:
     "authorized_key.changed"
   become:
