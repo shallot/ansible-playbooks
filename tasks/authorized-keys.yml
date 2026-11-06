@@ -58,11 +58,13 @@
   command:
     cmd: "ssh-keygen -l -f {{ authorized_key.keyfile }}"
   loop:
-    "{{ authorized_keys.results }}"
+    "{{ authorized_keys.results
+      | selectattr('changed', 'defined')
+      | selectattr('changed')
+      | list
+      }}"
   loop_control:
     loop_var: "authorized_key"
     label: "{{ [authorized_key.keyfile] | to_json }}"
-  when:
-    "authorized_key.changed"
   become:
     true
