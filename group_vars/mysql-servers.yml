@@ -1,4 +1,5 @@
 # Copyright (c) 2018-2023 eyeo GmbH
+# Copyright (c) 2026 Josip Rodin
 #
 # This module is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -18,3 +19,11 @@
 # https://mariadb.org/
 mysql_server_package_name:
   "mariadb-server"
+
+mysql_no_auto_needrestart_custom_paths__to_merge:
+  "/etc/needrestart/conf.d/20-local-blacklist-mysql.conf":
+    state: "copy"
+    mode: "0644"
+    content: |
+      $nrconf{override_rc}{qr(^mysql)} = 0;
+      $nrconf{override_rc}{qr(^mariadb)} = 0;

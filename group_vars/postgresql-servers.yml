@@ -1,4 +1,5 @@
 # Copyright (c) 2019-2023 eyeo GmbH
+# Copyright (c) 2026 Josip Rodin
 #
 # This module is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -24,3 +25,10 @@ aa_default_postgresql_config__to_merge:
   log_connections: "on"
   # adds application_name %a field to the default
   log_line_prefix: "'%m [%p] %q%u@%d %a '"
+
+pgsql_no_auto_needrestart_custom_paths__to_merge:
+  "/etc/needrestart/conf.d/20-local-blacklist-pgsql.conf":
+    state: "copy"
+    mode: "0644"
+    content: |
+      $nrconf{override_rc}{qr(^postgresql)} = 0;
