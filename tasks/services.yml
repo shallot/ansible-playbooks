@@ -157,7 +157,8 @@
 
   vars:
     service_file_directory:
-      "{{ custom_systemd_service_location
+      "{{ item.value.service_file_directory
+        | default(custom_systemd_service_location)
         | default('/etc/systemd/system') }}"
     service_short_name:
       "{{ item.value.name
