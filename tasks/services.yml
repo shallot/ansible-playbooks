@@ -165,9 +165,10 @@
         | default(item.ini_file)
         | default(item.key) }}"
     dropin_file_directory:
-      "{{ custom_systemd_service_dropin_location
-        | default(service_file_directory + '/' +
-                  service_short_name + '.service.d') }}"
+      "{{ item.value.dropin_location_base | default(service_file_directory)
+          ~ '/' ~ service_short_name ~
+          item.value.dropin_location_suffix | default('.service.d')
+        }}"
   become:
     true
 
