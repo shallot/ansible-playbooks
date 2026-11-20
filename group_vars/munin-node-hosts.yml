@@ -88,8 +88,10 @@ munin_async_custom_service_dropins__to_merge:
       [Service]
       ExecStart=
       ExecStart=/usr/share/munin/munin-asyncd {{ munin_asyncd_parameters }}
-  "systemd-journald@munin":
+  "journald@munin":
     dropin_name: "munin"
+    dropin_location_base: "/etc/systemd"
+    dropin_location_suffix: ".conf.d"
     content: |
       [Journal]
       SystemMaxUse={{ journal_munin_max_use | default('512M') }}
