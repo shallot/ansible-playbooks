@@ -30,8 +30,10 @@ munin_async_custom_authorized_keys__to_merge:
   munin-async:
     user: "munin-async"
     key_options:
+      # yamllint disable rule:quoted-strings
       - 'from="{{ munin_server_from_rule }}"'
       - 'command="/usr/share/munin/munin-async --spoolfetch"'
+      # yamllint enable rule:quoted-strings
       - "no-agent-forwarding"
       - "no-port-forwarding"
       - "no-pty"

@@ -40,9 +40,9 @@ aab_signing_custom_authorized_keys__to_merge:
       ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGd+/YVs1tC4Rr9RE11UswDmb+AiVPcAKDrF3dsr4IKG This-is-just-an-example-authorized-key
     # yamllint enable rule:line-length
     key_options:
-      # yamllint disable rule:line-length
+      # yamllint disable rule:line-length rule:quoted-strings
       - command="/usr/bin/env CREDENTIAL_FILE=exampleproject1 /usr/local/bin/aab_signer"
-      # yamllint enable rule:line-length
+      # yamllint enable rule:line-length rule:quoted-strings
   signer2:
     user: "signer2"
     # yamllint disable rule:line-length
@@ -50,9 +50,9 @@ aab_signing_custom_authorized_keys__to_merge:
       ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEtGYuPmLOqEErA9I62ZNk6CKPkKnA4mSiOZ7Uw0in4k This-is-just-an-example-authorized-key
     # yamllint enable rule:line-length
     key_options:
-      # yamllint disable rule:line-length
+      # yamllint disable rule:line-length rule:quoted-strings
       - command="/usr/bin/env CREDENTIAL_FILE=exampleproject2 /usr/local/bin/aab_signer"
-      # yamllint enable rule:line-length
+      # yamllint enable rule:line-length rule:quoted-strings
 
 aab_signing_users: &aab_signing_users
   "signer1":

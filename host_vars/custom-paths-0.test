@@ -65,7 +65,9 @@ fail_for_numeric_mode: &fail_for_numeric_mode
     state: "directory"
   /tmp/this-will-fail:
     group: "vagrant"
+    # yamllint disable rule:octal-values
     mode: 0750
+    # yamllint enable rule:octal-values
     state: "directory"
 
 # Test unsupported parameter 'user'
