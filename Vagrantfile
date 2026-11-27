@@ -23,11 +23,9 @@ Vagrant.require_version '>= 2.0.0'
 # created when running playbook bootstrap-localhost.yml, unless Vagrant was
 # invoked in an activated virtual environment in the first place. Refer to
 # https://virtualenv.pypa.io/en/latest/userguide/#activate-script for details
-unless ENV.key?('VIRTUAL_ENV')
-  if File.file?(File.join(__dir__, 'builds/virtualenv/bin/ansible'))
-    ENV['VIRTUAL_ENV'] = File.join(__dir__, 'builds/virtualenv')
-    ENV['PATH'] = ENV['VIRTUAL_ENV'] + '/bin:' + ENV['PATH']
-  end
+if !ENV.key?('VIRTUAL_ENV') && File.file?(File.join(__dir__, 'builds/virtualenv/bin/ansible'))
+  ENV['VIRTUAL_ENV'] = File.join(__dir__, 'builds/virtualenv')
+  ENV['PATH'] = "#{ENV['VIRTUAL_ENV']}/bin:#{ENV['PATH']}"
 end
 
 # https://api.rubyonrails.org/classes/Hash.html#method-i-symbolize_keys
