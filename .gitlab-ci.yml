@@ -20,20 +20,20 @@ stages:
   - "test"
 #  - "vagrant-shortlived"
 
-# Use `gitlab-runner exec docker rubocop` to execute in development
+# https://gitlab.com/pipeline-components/rubocop/container_registry
 rubocop:
   image:
-    "registry.gitlab.com/eyeo/docker/rubocop:0.63.0"
+    "registry.gitlab.com/pipeline-components/rubocop:latest"
   script:
     - "set -- Vagrantfile"
     - "rubocop $@"
   stage:
     "test"
 
-# Use `gitlab-runner exec docker yamllint` to execute in development
+# https://gitlab.com/pipeline-components/yamllint/container_registry
 yamllint:
   image:
-    "registry.gitlab.com/eyeo/docker/yamllint:1.14.0"
+    "registry.gitlab.com/pipeline-components/yamllint:latest"
   script:
     - "set -- *.yml"
     - "set -- $@ `find group_vars/ host_vars/ -type f`"

@@ -22,7 +22,7 @@ Layout/EmptyLinesAroundBlockBody:
 Metrics/BlockLength:
   Max: 200
 
-Metrics/LineLength:
+Layout/LineLength:
   Max: 160
 
 Metrics/MethodLength:
@@ -44,4 +44,7 @@ Style/TrailingCommaInArrayLiteral:
   Enabled: false
 
 Style/TrailingCommaInHashLiteral:
+  Enabled: false
+
+Style/FrozenStringLiteralComment:
   Enabled: false
